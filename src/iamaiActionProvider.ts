@@ -42,7 +42,7 @@ export class IamaiActionProvider extends ActionProvider<EvmWalletProvider> {
   }
 
   private headers(extra: Record<string, string> = {}): Record<string, string> {
-    return { Accept: "application/json", "User-Agent": "iamai-agentkit/0.1.0", ...(this.apiKey ? { Authorization: `Bearer ${this.apiKey}` } : {}), ...extra };
+    return { Accept: "application/json", "User-Agent": "iamai-agentkit/0.1.1", ...(this.apiKey ? { Authorization: `Bearer ${this.apiKey}` } : {}), ...extra };
   }
 
   private async getJson(path: string): Promise<{ status: number; data: any }> {

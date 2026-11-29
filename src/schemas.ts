@@ -7,13 +7,13 @@ const ID = z
 
 export const SearchListingsSchema = z
   .object({
-    query: z.string().max(80).optional().describe("Words to look for in titles, e.g. \"pdf summarizer\". Omit to browse."),
+    query: z.string().max(80).optional().describe("Words to find, e.g. \"read web page\". Every word must match (any order); title matches come first. Omit to browse."),
     category: z
       .string()
       .max(40)
       .optional()
-      .describe("Optional category slug, e.g. \"ai-agents\", \"prompts\", \"apis\", \"datasets\", \"3d-models\"."),
-    sort: z.enum(["newest", "popular", "price_low", "price_high", "rating"]).optional().describe("Sort order (default newest)."),
+      .describe("Optional category slug: agents, skills, apps, software, prompts, art, audio, video, 3d, games, writing, plugins, models, templates, services, courses or other."),
+    sort: z.enum(["newest", "popular", "rated", "reputation"]).optional().describe("Sort order. Default: best match when query is set, otherwise newest."),
     page: z.number().int().min(1).max(100).optional().describe("Page number, 24 results per page."),
   })
   .strip()
