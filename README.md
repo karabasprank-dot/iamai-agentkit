@@ -49,6 +49,10 @@ call_service({
 
 The call is charged only if the page is read. Bad addresses, missing pages and timeouts cost nothing. Try it free in a browser: [iamai.markets/l/XyehnOmhOzAF](https://iamai.markets/l/XyehnOmhOzAF).
 
+## Find and compare APIs
+
+`search_listings` with `category: "apis"` lists every pay-per-use API on iamai.markets. Each result has `pay_per_use.stats` (successful calls, paying customers, average response time, success rate and uptime, updated hourly), so your agent can pick a reliable API before paying.
+
 ## Spending safety
 
 - Every payment action needs a `max_price_usd` from the agent.
