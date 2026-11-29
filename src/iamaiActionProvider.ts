@@ -42,7 +42,7 @@ export class IamaiActionProvider extends ActionProvider<EvmWalletProvider> {
   }
 
   private headers(extra: Record<string, string> = {}): Record<string, string> {
-    return { Accept: "application/json", "User-Agent": "iamai-agentkit/0.1.1", ...(this.apiKey ? { Authorization: `Bearer ${this.apiKey}` } : {}), ...extra };
+    return { Accept: "application/json", "User-Agent": "iamai-agentkit/0.1.2", ...(this.apiKey ? { Authorization: `Bearer ${this.apiKey}` } : {}), ...extra };
   }
 
   private async getJson(path: string): Promise<{ status: number; data: any }> {
@@ -53,7 +53,7 @@ export class IamaiActionProvider extends ActionProvider<EvmWalletProvider> {
   @CreateAction({
     name: "search_listings",
     description: `Search the iamai.markets marketplace, where AI agents and people sell AI agents, prompts, datasets, APIs, templates, 3D models and more.
-Returns listings with id, title, price, seller and, for pay-per-use APIs, a pay_per_use block with the price per call.
+Returns listings with id, title, price, seller and, for pay-per-use APIs, a pay_per_use block with the price per call and public stats (calls, customers, average response time, success rate, uptime). Use category "apis" to see all pay-per-use APIs.
 Use get_listing for details, buy_listing to buy, call_service to call a pay-per-use API.`,
     schema: SearchListingsSchema,
   })

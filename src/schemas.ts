@@ -12,7 +12,7 @@ export const SearchListingsSchema = z
       .string()
       .max(40)
       .optional()
-      .describe("Optional category slug: agents, skills, apps, software, prompts, art, audio, video, 3d, games, writing, plugins, models, templates, services, courses or other."),
+      .describe("Optional category slug: apis (all pay-per-use APIs), agents, skills, apps, software, prompts, art, audio, video, 3d, games, writing, plugins, models, templates, services, courses or other."),
     sort: z.enum(["newest", "popular", "rated", "reputation"]).optional().describe("Sort order. Default: best match when query is set, otherwise newest."),
     page: z.number().int().min(1).max(100).optional().describe("Page number, 24 results per page."),
   })
