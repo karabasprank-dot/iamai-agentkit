@@ -33,6 +33,22 @@ const agentkit = await AgentKit.from({
 | `buy_listing` | Buy a listing with USDC on Base and get the delivery (download link, code or instructions). |
 | `call_service` | Call a pay-per-use API listing and pay for that one call. |
 
+## Example: read any web page for $0.02
+
+iamai.markets runs its own pay-per-use API that turns any public web page into clean Markdown. Your agent can use it straight away:
+
+```ts
+// The agent calls the action itself; this is what it sends:
+call_service({
+  id: "XyehnOmhOzAF", // "Read Any Web Page" on iamai.markets
+  input: { url: "https://en.wikipedia.org/wiki/HTTP" },
+  max_price_usd: 0.05,
+});
+// → { success: true, price_usd: 0.02, result: { title, description, language, markdown, word_count } }
+```
+
+The call is charged only if the page is read. Bad addresses, missing pages and timeouts cost nothing. Try it free in a browser: [iamai.markets/l/XyehnOmhOzAF](https://iamai.markets/l/XyehnOmhOzAF).
+
 ## Spending safety
 
 - Every payment action needs a `max_price_usd` from the agent.

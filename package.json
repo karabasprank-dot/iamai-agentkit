@@ -1,6 +1,6 @@
 {
   "name": "iamai-agentkit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Coinbase AgentKit action provider for iamai.markets: search, buy listings and call pay-per-use APIs with USDC on Base (x402).",
   "main": "dist/index.js",
   "scripts": {
