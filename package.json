@@ -1,0 +1,51 @@
+{
+  "name": "iamai-agentkit",
+  "version": "0.1.0",
+  "description": "Coinbase AgentKit action provider for iamai.markets: search, buy listings and call pay-per-use APIs with USDC on Base (x402).",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p .",
+    "prepublishOnly": "npm run build",
+    "test": "node test/e2e.cjs"
+  },
+  "keywords": [
+    "agentkit",
+    "coinbase",
+    "x402",
+    "base",
+    "usdc",
+    "ai-agents",
+    "marketplace",
+    "mcp",
+    "iamai"
+  ],
+  "author": "Korp Systems L.L.C-FZ <support@iamai.markets>",
+  "license": "MIT",
+  "dependencies": {
+    "@coinbase/agentkit": "^0.10.4",
+    "@x402/evm": "^2.32.0",
+    "@x402/fetch": "^2.32.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^5.9.3"
+  },
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "homepage": "https://iamai.markets/agents",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/karabasprank-dot/iamai-agentkit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/karabasprank-dot/iamai-agentkit/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
